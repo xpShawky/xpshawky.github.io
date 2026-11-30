@@ -12,7 +12,7 @@ MA = Path(r"C:\Ahmed Shawky\Bequite projects\Multi agents")
 (ROOT / "img").mkdir(exist_ok=True)
 for f in ("Geist-Regular.ttf", "Geist-SemiBold.ttf", "OFL.txt"):
     shutil.copy(MA / "xp/brand/fonts" / f, ROOT / "fonts" / f)
-for s, d in (("thumb_v0", "intro"), ("thumb_v1", "lesson-1")):
+for s, d in (("thumb_v0", "intro"), ("thumb_v1", "lesson-1"), ("thumb_v2", "lesson-2")):
     Image.open(MA / f"xp/brand/cover/{s}.png").convert("RGB").resize((1280, 720)).save(ROOT / f"img/{d}.jpg", quality=85)
 Image.open(MA / "xp/brand/channel/icon_800.png").convert("RGB").resize((256, 256)).save(ROOT / "img/icon.jpg", quality=90)
 
@@ -40,6 +40,13 @@ CH1 = [("0:00", "When did you start using AI?", 0), ("0:30", "Your morning: Face
        ("3:53", "Game: AI or not AI?", 233), ("4:59", "A puzzle for the next lesson", 299), ("5:29", "Recap and your task", 329)]
 
 
+CH2 = [("0:00", "Three rules, one caught", 0), ("0:19", "Two words", 19), ("0:49", "What is an algorithm?", 49), ("1:26", "Is a calculator AI?", 86),
+       ("2:10", "Three rules for spam", 130), ("2:58", "Three tricks that beat the rules", 178), ("4:15", "Why written rules break", 255),
+       ("4:39", "Two boxes change places", 279), ("4:52", "What is machine learning?", 292), ("5:24", "What is a label?", 324),
+       ("5:44", "What is a prediction?", 344), ("6:27", "Algorithm vs machine learning", 387), ("6:57", "Why the map is AI", 417), ("7:27", "Recap and your task", 447)]
+l2 = " ".join(l.split("	", 1)[1].strip() for l in (MA / "xp/series/subs/ep2_en.txt").read_text(encoding="utf-8").splitlines() if "	" in l)
+
+
 def chap(vid, ch):
     items = "".join(f"<li><a href='https://www.youtube.com/watch?v={vid}&amp;t={s}s'>{t}</a> {html.escape(n)}</li>" for t, n, s in ch)
     return f"<ol class='ch'>{items}</ol>"
@@ -51,9 +58,10 @@ verify_tag = f'<meta name="google-site-verification" content="{VERIFY}">' if VER
 page = (ROOT / "template.html").read_text(encoding="utf-8")
 page = (page.replace("{{VERIFY}}", verify_tag)
             .replace("{{CH0}}", chap("5J5Y1jcbAS0", CH0)).replace("{{CH1}}", chap("3MafJK6A7Lw", CH1))
-            .replace("{{INTRO}}", paras(intro)).replace("{{L1}}", paras(l1)))
+            .replace("{{INTRO}}", paras(intro)).replace("{{L1}}", paras(l1))
+            .replace("{{CH2}}", chap("TKFac9nPzGA", CH2)).replace("{{L2}}", paras(l2)))
 (ROOT / "index.html").write_text(page, encoding="utf-8")
 (ROOT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://xpshawky.github.io/sitemap.xml\n")
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
-                                  "<url><loc>https://xpshawky.github.io/</loc><lastmod>2026-11-29</lastmod></url></urlset>\n")
+                                  "<url><loc>https://xpshawky.github.io/</loc><lastmod>2026-11-30</lastmod></url></urlset>\n")
 print("index.html", len(page), "bytes; verification tag:", bool(VERIFY))
